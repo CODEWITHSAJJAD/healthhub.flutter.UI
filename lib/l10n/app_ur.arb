@@ -1,0 +1,281 @@
+{
+  "@@locale": "ur",
+  "appName": "ہیلتھ ہب",
+  "loadingSession": "آپ کا ہیلتھ اسپیس لوڈ ہو رہا ہے...",
+  "retry": "دوبارہ کوشش کریں",
+  "back": "واپس",
+  "cancel": "منسوخ کریں",
+  "select": "منتخب کریں",
+  "searchHint": "تلاش کریں",
+  "noResults": "کوئی نتیجہ نہیں ملا",
+  "notProvided": "درج نہیں",
+  "comingSoon": "جلد آ رہا ہے",
+  "showPasswordTooltip": "پاس ورڈ دکھائیں",
+  "hidePasswordTooltip": "پاس ورڈ چھپائیں",
+  "switchLanguageTooltip": "زبان تبدیل کریں",
+  "languageEnglish": "English",
+  "languageUrdu": "اردو",
+  "validationRequired": "یہ خانہ ضروری ہے",
+  "validationEmailOrPhone": "درست ای میل یا پاکستانی موبائل نمبر درج کریں",
+  "validationPhone": "درست پاکستانی موبائل نمبر درج کریں",
+  "validationPasswordMin": "پاس ورڈ کم از کم 8 حروف کا ہونا چاہیے",
+  "validationPasswordStrong": "بڑے حرف، چھوٹے حرف اور ایک نمبر استعمال کریں",
+  "validationPasswordMatch": "پاس ورڈ ایک جیسے نہیں ہیں",
+  "validationCnic": "درست شناختی کارڈ نمبر xxxxx-xxxxxxx-x کی صورت میں درج کریں",
+  "validationName": "اپنا پورا نام درج کریں",
+  "validationAddress": "اپنا پتہ درج کریں",
+  "validationProvince": "اپنا صوبہ منتخب کریں",
+  "validationCity": "اپنا شہر منتخب کریں",
+  "validationGender": "اپنی جنس منتخب کریں",
+  "validationDob": "اپنی تاریخ پیدائش منتخب کریں",
+  "validationDobFuture": "تاریخ پیدائش مستقبل میں نہیں ہو سکتی",
+  "validationOtp": "6 ہندسوں کا تصدیقی کوڈ درج کریں",
+  "validationRole": "ڈاکٹر یا مریض منتخب کریں",
+  "loginTitle": "خوش آمدید",
+  "loginSubtitle": "اپنے ہیلتھ ڈیش بورڈ پر جانے کے لیے لاگ ان کریں",
+  "emailLabel": "ای میل",
+  "emailHint": "you@example.com",
+  "phoneLabel": "فون نمبر",
+  "phoneHint": "03xxxxxxxxx",
+  "emailOrPhoneLabel": "ای میل یا فون",
+  "emailOrPhoneHint": "you@example.com یا 03xxxxxxxxx",
+  "passwordLabel": "پاس ورڈ",
+  "passwordHint": "اپنا پاس ورڈ درج کریں",
+  "loginButton": "لاگ ان",
+  "forgotPasswordLink": "پاس ورڈ بھول گئے؟",
+  "noAccountPrompt": "ہیلتھ ہب پر نئے ہیں؟",
+  "signupLink": "اکاؤنٹ بنائیں",
+  "signupTitle": "اپنا اکاؤنٹ بنائیں",
+  "signupSubtitle": "ڈاکٹر یا مریض کے طور پر شامل ہوں۔ ایڈمن اکاؤنٹ ادارہ بناتا ہے۔",
+  "signupRoleLabel": "میں ہوں",
+  "roleDoctor": "ڈاکٹر",
+  "rolePatient": "مریض",
+  "roleDoctorDescription": "مریضوں اور اپائنٹمنٹس کا انتظام کریں",
+  "rolePatientDescription": "وزٹ بک کریں اور اپنی صحت دیکھیں",
+  "signupButton": "اکاؤنٹ بنائیں",
+  "haveAccountPrompt": "پہلے سے اکاؤنٹ ہے؟",
+  "loginLink": "لاگ ان",
+  "passwordRuleHint": "کم از کم 8 حروف، بڑا حرف، چھوٹا حرف اور ایک نمبر",
+  "profileSetupTitle": "اپنی پروفائل مکمل کریں",
+  "profileSetupSubtitle": "ڈیش بورڈ استعمال کرنے سے پہلے ہمیں کچھ تفصیلات چاہیے۔",
+  "fullNameLabel": "پورا نام",
+  "fullNameHint": "اپنا پورا نام درج کریں",
+  "cnicLabel": "شناختی کارڈ نمبر",
+  "cnicHint": "xxxxx-xxxxxxx-x",
+  "genderLabel": "جنس",
+  "genderHint": "جنس منتخب کریں",
+  "genderMale": "مرد",
+  "genderFemale": "عورت",
+  "genderOther": "دیگر",
+  "dobLabel": "تاریخ پیدائش",
+  "dobHint": "تاریخ پیدائش منتخب کریں",
+  "provinceLabel": "صوبہ",
+  "provinceHint": "صوبہ منتخب کریں",
+  "cityLabel": "شہر",
+  "cityHint": "شہر منتخب کریں",
+  "addressLabel": "پتہ",
+  "addressHint": "مکان، گلی، علاقہ",
+  "saveProfileButton": "پروفائل محفوظ کریں",
+  "logoutButton": "لاگ آؤٹ",
+  "forgotTitle": "پاس ورڈ بھول گئے",
+  "forgotSubtitle": "اپنی ای میل یا فون درج کریں، ہم 6 ہندسوں کا کوڈ بھیجیں گے۔",
+  "sendCodeButton": "کوڈ بھیجیں",
+  "otpTitle": "تصدیقی کوڈ درج کریں",
+  "otpSubtitle": "ہم نے 6 ہندسوں کا کوڈ {destination} پر بھیجا ہے",
+  "@otpSubtitle": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "otpLabel": "تصدیقی کوڈ",
+  "verifyCodeButton": "کوڈ کی تصدیق کریں",
+  "resendCode": "کوڈ دوبارہ بھیجیں",
+  "resendInSeconds": "دوبارہ بھیجنے میں {seconds} سیکنڈ",
+  "@resendInSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "mockOtpCode": "موک موڈ کوڈ: {otp}",
+  "@mockOtpCode": {
+    "placeholders": {
+      "otp": {
+        "type": "String"
+      }
+    }
+  },
+  "resetTitle": "نیا پاس ورڈ مقرر کریں",
+  "resetSubtitle": "اپنے اکاؤنٹ کے لیے مضبوط پاس ورڈ منتخب کریں۔",
+  "newPasswordLabel": "نیا پاس ورڈ",
+  "confirmPasswordLabel": "پاس ورڈ کی تصدیق",
+  "resetPasswordButton": "پاس ورڈ تبدیل کریں",
+  "passwordUpdatedTitle": "پاس ورڈ تبدیل ہو گیا",
+  "passwordUpdatedSubtitle": "اب آپ اپنے نئے پاس ورڈ سے لاگ ان کر سکتے ہیں۔",
+  "backToLoginButton": "لاگ ان پر واپس جائیں",
+  "greetingMorning": "صبح بخیر، {name}",
+  "@greetingMorning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingAfternoon": "دوپہر بخیر، {name}",
+  "@greetingAfternoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingEvening": "شام بخیر، {name}",
+  "@greetingEvening": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardLocation": "{city} • {distance} کلومیٹر",
+  "@dashboardLocation": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsTooltip": "ہیلتھ اطلاعات دیکھیں",
+  "healthReadinessTitle": "ہیلتھ ریڈی نیس",
+  "healthReadinessSynced": "{minutes} منٹ پہلے سنک ہوا",
+  "@healthReadinessSynced": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "healthOptimalBadge": "{score}% بہترین",
+  "@healthOptimalBadge": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "vitalHeartRate": "دل کی دھڑکن",
+  "vitalHeartRateValue": "{value} bpm",
+  "@vitalHeartRateValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "vitalBloodO2": "خون میں آکسیجن",
+  "vitalBloodO2Value": "{value}% SpO2",
+  "@vitalBloodO2Value": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "vitalTemp": "درجہ حرارت",
+  "vitalTempValue": "{value} °F",
+  "@vitalTempValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "aiTriageTitle": "AI علامات کا جائزہ",
+  "aiTriageSubtitle": "فوری AI رہنمائی اور ڈاکٹر میچ",
+  "aiTriageReady": "تیار",
+  "aiTriageAnalyzing": "جائزہ جاری ہے",
+  "aiTriageInputHint": "علامات لکھیں یا AI سے پوچھیں...",
+  "aiTriageAnalyzeTooltip": "علامات کا جائزہ لیں",
+  "aiTriageVoiceTooltip": "آواز سے علامات بتائیں",
+  "quickSymptomCheck": "فوری علامت چیک",
+  "aiTriageVoiceComingSoon": "آواز سے علامات بتانے کی سہولت جلد آ رہی ہے۔",
+  "aiTriageEmptyPrompt": "ایک علامت منتخب کریں یا اپنی حالت لکھیں۔",
+  "aiTriageError": "علامات کا جائزہ نہیں لیا جا سکا۔ دوبارہ کوشش کریں۔",
+  "bestMatchesTitle": "آپ کے قریب بہترین ڈاکٹر",
+  "bestMatchesSubtitle": "AI علامات اور فاصلے کے مطابق ترتیب",
+  "seeAll": "سب دیکھیں",
+  "doctorMatchBadge": "{score}% میچ",
+  "@doctorMatchBadge": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "doctorMeta": "{specialty} • {distance} کلومیٹر دور",
+  "@doctorMeta": {
+    "placeholders": {
+      "specialty": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "bookAtTime": "{time} بک کریں",
+  "@bookAtTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "navHome": "ہوم",
+  "navDoctors": "ڈاکٹرز",
+  "navAi": "AI اسسٹنٹ",
+  "navVisits": "وزٹس",
+  "navProfile": "پروفائل",
+  "navPatients": "مریض",
+  "navAppointments": "اپائنٹمنٹس",
+  "navUsers": "صارفین",
+  "navReports": "رپورٹس",
+  "navSettings": "سیٹنگز",
+  "drawerOpenTooltip": "نیویگیشن مینیو کھولیں",
+  "drawerCloseTooltip": "نیویگیشن مینیو بند کریں",
+  "drawerSettings": "سیٹنگز",
+  "drawerLogout": "لاگ آؤٹ",
+  "roleAdmin": "ایڈمن",
+  "roleDoctorSingular": "ڈاکٹر",
+  "rolePatientSingular": "مریض",
+  "profileTitle": "پروفائل",
+  "profilePersonalInfo": "ذاتی معلومات",
+  "profileEmail": "ای میل",
+  "profilePhone": "فون",
+  "profileCnic": "شناختی کارڈ نمبر",
+  "profileGender": "جنس",
+  "profileDob": "تاریخ پیدائش",
+  "profileLocation": "مقام",
+  "profileRole": "کردار",
+  "profileAddress": "پتہ",
+  "dashboardLoadError": "آپ کا ڈیش بورڈ لوڈ نہیں ہو سکا۔",
+  "doctorsPlaceholder": "ڈاکٹرز کی تلاش اگلی ریلیز میں دستیاب ہوگی۔",
+  "visitsPlaceholder": "آپ کے وزٹس اور اپائنٹمنٹس یہاں نظر آئیں گے۔",
+  "doctorHomePlaceholder": "ڈاکٹر ڈیش بورڈ کا ڈیزائن جلد آ رہا ہے۔",
+  "patientsPlaceholder": "آپ کی مریضوں کی فہرست یہاں نظر آئے گی۔",
+  "appointmentsPlaceholder": "آپ کے اپائنٹمنٹس کا شیڈول یہاں نظر آئے گا۔",
+  "adminHomePlaceholder": "ایڈمن ڈیش بورڈ کا ڈیزائن جلد آ رہا ہے۔",
+  "usersPlaceholder": "صارفین کا انتظام یہاں دستیاب ہوگا۔",
+  "reportsPlaceholder": "پلیٹ فارم رپورٹس یہاں نظر آئیں گی۔",
+  "settingsPlaceholder": "سیٹنگز اگلی ریلیز میں دستیاب ہوں گی۔",
+  "aiAssistantPlaceholder": "AI اسسٹنٹ یہاں سے کھلے گا۔",
+  "notificationsPlaceholder": "ہیلتھ اطلاعات جلد آ رہی ہیں۔",
+  "bookingPlaceholder": "بکنگ کا عمل جلد آ رہا ہے۔",
+  "visitDetailsPlaceholder": "وزٹ کی تفصیلات جلد آ رہی ہیں۔"
+}

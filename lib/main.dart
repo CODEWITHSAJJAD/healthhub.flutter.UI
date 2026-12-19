@@ -1,122 +1,191 @@
 import 'package:flutter/material.dart';
+import 'package:healthhub_flutter_ui/core/api_client.dart';
+import 'package:healthhub_flutter_ui/core/localization/locale_viewmodel.dart';
+import 'package:healthhub_flutter_ui/core/security/permissions.dart';
+import 'package:healthhub_flutter_ui/core/storage/key_value_store.dart';
+import 'package:healthhub_flutter_ui/core/storage/session_storage.dart';
+import 'package:healthhub_flutter_ui/core/theme/app_theme.dart';
+import 'package:healthhub_flutter_ui/features/admin/screens/admin_shell.dart';
+import 'package:healthhub_flutter_ui/features/auth/auth_api.dart';
+import 'package:healthhub_flutter_ui/features/auth/data/mock_auth_api.dart';
+import 'package:healthhub_flutter_ui/features/auth/data/mock_auth_store.dart';
+import 'package:healthhub_flutter_ui/features/auth/data/remote_auth_api.dart';
+import 'package:healthhub_flutter_ui/features/auth/models/user_model.dart';
+import 'package:healthhub_flutter_ui/features/auth/screens/login_screen.dart';
+import 'package:healthhub_flutter_ui/features/auth/screens/profile_setup_screen.dart';
+import 'package:healthhub_flutter_ui/features/auth/screens/splash_screen.dart';
+import 'package:healthhub_flutter_ui/features/auth/viewmodels/session_viewmodel.dart';
+import 'package:healthhub_flutter_ui/features/dashboard/dashboard_api.dart';
+import 'package:healthhub_flutter_ui/features/dashboard/data/mock_dashboard_api.dart';
+import 'package:healthhub_flutter_ui/features/dashboard/data/remote_dashboard_api.dart';
+import 'package:healthhub_flutter_ui/features/dashboard/screens/patient_shell.dart';
+import 'package:healthhub_flutter_ui/features/doctor/screens/doctor_shell.dart';
+import 'package:healthhub_flutter_ui/l10n/generated/app_localizations.dart';
+import 'package:provider/provider.dart';
 
-void main() {
-  runApp(const MyApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  final store = SecureKeyValueStore();
+  final sessionStorage = SecureSessionStorage(store);
+  final localeViewModel = LocaleViewModel(store: store);
+  await localeViewModel.load();
+
+  const authSource = String.fromEnvironment(
+    'AUTH_SOURCE',
+    defaultValue: 'mock',
+  );
+  const dashboardSource = String.fromEnvironment(
+    'DASHBOARD_SOURCE',
+    defaultValue: 'mock',
+  );
+  final usesRemote = authSource == 'remote' || dashboardSource == 'remote';
+
+  if (usesRemote) {
+    ApiClient.instance.init(tokenStorage: sessionStorage);
+  }
+
+  final AuthApi authApi = authSource == 'remote'
+      ? RemoteAuthApi(ApiClient.instance.client)
+      : MockAuthApi(store: MockAuthStore(store));
+  final DashboardApi dashboardApi = dashboardSource == 'remote'
+      ? RemoteDashboardApi(ApiClient.instance.client)
+      : MockDashboardApi();
+
+  final sessionViewModel = SessionViewModel(
+    authApi: authApi,
+    storage: sessionStorage,
+  );
+  if (usesRemote) {
+    ApiClient.instance.setSessionExpiredHandler(
+      sessionViewModel.handleSessionExpired,
+    );
+  }
+
+  runApp(
+    MultiProvider(
+      providers: [
+        Provider<KeyValueStore>.value(value: store),
+        Provider<SessionStorage>.value(value: sessionStorage),
+        Provider<AuthApi>.value(value: authApi),
+        Provider<DashboardApi>.value(value: dashboardApi),
+        ChangeNotifierProvider<LocaleViewModel>.value(value: localeViewModel),
+        ChangeNotifierProvider<SessionViewModel>.value(value: sessionViewModel),
+        ProxyProvider<SessionViewModel, PermissionService>(
+          update: (_, session, _) => PermissionService(session),
+        ),
+      ],
+      child: const HealthHubApp(),
+    ),
+  );
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class HealthHubApp extends StatefulWidget {
+  const HealthHubApp({super.key});
 
-  // This widget is the root of your application.
+  @override
+  State<HealthHubApp> createState() => _HealthHubAppState();
+}
+
+class _HealthHubAppState extends State<HealthHubApp> {
+  final _navigatorKey = GlobalKey<NavigatorState>();
+  SessionViewModel? _session;
+  String? _sessionSignature;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final session = context.read<SessionViewModel>();
+    if (!identical(session, _session)) {
+      _session?.removeListener(_handleSessionChanged);
+      _session = session;
+      _sessionSignature = _signatureOf(session);
+      session.addListener(_handleSessionChanged);
+    }
+  }
+
+  String _signatureOf(SessionViewModel session) {
+    final user = session.user;
+    return '${session.status.name}|${user?.id}|${user?.profileComplete}';
+  }
+
+  void _handleSessionChanged() {
+    final session = _session;
+    if (session == null) {
+      return;
+    }
+    final nextSignature = _signatureOf(session);
+    if (nextSignature == _sessionSignature) {
+      return;
+    }
+    _sessionSignature = nextSignature;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _navigatorKey.currentState?.popUntil((route) => route.isFirst);
+    });
+  }
+
+  @override
+  void dispose() {
+    _session?.removeListener(_handleSessionChanged);
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
+    final localeViewModel = context.watch<LocaleViewModel>();
     return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      navigatorKey: _navigatorKey,
+      onGenerateTitle: (context) => AppLocalizations.of(context).appName,
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      themeMode: ThemeMode.system,
+      locale: localeViewModel.locale,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      home: const SessionGate(),
     );
   }
 }
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  // This widget is the home page of your application. It is stateful, meaning
-  // that it has a State object (defined below) that contains fields that affect
-  // how it looks.
-
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
-
-  final String title;
+class SessionGate extends StatefulWidget {
+  const SessionGate({super.key});
 
   @override
-  State<MyHomePage> createState() => _MyHomePageState();
+  State<SessionGate> createState() => _SessionGateState();
 }
 
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
+class _SessionGateState extends State<SessionGate> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        context.read<SessionViewModel>().restoreSession();
+      }
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
-    return Scaffold(
-      appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
-      ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: .center,
-          children: [
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ),
-    );
+    final session = context.watch<SessionViewModel>();
+    switch (session.status) {
+      case SessionStatus.restoring:
+        return const SplashScreen();
+      case SessionStatus.unauthenticated:
+        return const LoginScreen();
+      case SessionStatus.authenticated:
+        if (session.needsProfileSetup) {
+          return const ProfileSetupScreen();
+        }
+        switch (session.user!.role) {
+          case UserRole.doctor:
+            return const DoctorShell();
+          case UserRole.admin:
+            return const AdminShell();
+          case UserRole.patient:
+            return const PatientShell();
+        }
+    }
   }
 }
