@@ -1,0 +1,281 @@
+{
+  "@@locale": "en",
+  "appName": "HealthHub",
+  "loadingSession": "Loading your health space...",
+  "retry": "Retry",
+  "back": "Back",
+  "cancel": "Cancel",
+  "select": "Select",
+  "searchHint": "Search",
+  "noResults": "No results found",
+  "notProvided": "Not provided",
+  "comingSoon": "Coming soon",
+  "showPasswordTooltip": "Show password",
+  "hidePasswordTooltip": "Hide password",
+  "switchLanguageTooltip": "Switch language",
+  "languageEnglish": "English",
+  "languageUrdu": "اردو",
+  "validationRequired": "This field is required",
+  "validationEmailOrPhone": "Enter a valid email or Pakistani mobile number",
+  "validationPhone": "Enter a valid Pakistani mobile number",
+  "validationPasswordMin": "Password must be at least 8 characters",
+  "validationPasswordStrong": "Use upper case, lower case, and a number",
+  "validationPasswordMatch": "Passwords do not match",
+  "validationCnic": "Enter a valid CNIC in xxxxx-xxxxxxx-x format",
+  "validationName": "Enter your full name",
+  "validationAddress": "Enter your street address",
+  "validationProvince": "Select your province",
+  "validationCity": "Select your city",
+  "validationGender": "Select your gender",
+  "validationDob": "Select your date of birth",
+  "validationDobFuture": "Date of birth cannot be in the future",
+  "validationOtp": "Enter the 6 digit verification code",
+  "validationRole": "Select doctor or patient",
+  "loginTitle": "Welcome back",
+  "loginSubtitle": "Login to continue to your health dashboard",
+  "emailLabel": "Email",
+  "emailHint": "you@example.com",
+  "phoneLabel": "Phone number",
+  "phoneHint": "03xxxxxxxxx",
+  "emailOrPhoneLabel": "Email or phone",
+  "emailOrPhoneHint": "you@example.com or 03xxxxxxxxx",
+  "passwordLabel": "Password",
+  "passwordHint": "Enter your password",
+  "loginButton": "Login",
+  "forgotPasswordLink": "Forgot password?",
+  "noAccountPrompt": "New to HealthHub?",
+  "signupLink": "Create account",
+  "signupTitle": "Create your account",
+  "signupSubtitle": "Join as a doctor or patient. Admin accounts are created by the organization.",
+  "signupRoleLabel": "I am a",
+  "roleDoctor": "Doctor",
+  "rolePatient": "Patient",
+  "roleDoctorDescription": "Manage patients and appointments",
+  "rolePatientDescription": "Book visits and track your health",
+  "signupButton": "Create account",
+  "haveAccountPrompt": "Already have an account?",
+  "loginLink": "Login",
+  "passwordRuleHint": "At least 8 characters with upper case, lower case, and a number",
+  "profileSetupTitle": "Complete your profile",
+  "profileSetupSubtitle": "We need a few details before you can use your dashboard.",
+  "fullNameLabel": "Full name",
+  "fullNameHint": "Enter your full name",
+  "cnicLabel": "CNIC",
+  "cnicHint": "xxxxx-xxxxxxx-x",
+  "genderLabel": "Gender",
+  "genderHint": "Select gender",
+  "genderMale": "Male",
+  "genderFemale": "Female",
+  "genderOther": "Other",
+  "dobLabel": "Date of birth",
+  "dobHint": "Select date of birth",
+  "provinceLabel": "Province",
+  "provinceHint": "Select province",
+  "cityLabel": "City",
+  "cityHint": "Select city",
+  "addressLabel": "Street address",
+  "addressHint": "House, street, area",
+  "saveProfileButton": "Save profile",
+  "logoutButton": "Logout",
+  "forgotTitle": "Forgot password",
+  "forgotSubtitle": "Enter your email or phone and we will send you a 6 digit code.",
+  "sendCodeButton": "Send code",
+  "otpTitle": "Enter verification code",
+  "otpSubtitle": "We sent a 6 digit code to {destination}",
+  "@otpSubtitle": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "otpLabel": "Verification code",
+  "verifyCodeButton": "Verify code",
+  "resendCode": "Resend code",
+  "resendInSeconds": "Resend in {seconds}s",
+  "@resendInSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "mockOtpCode": "Mock mode code: {otp}",
+  "@mockOtpCode": {
+    "placeholders": {
+      "otp": {
+        "type": "String"
+      }
+    }
+  },
+  "resetTitle": "Set a new password",
+  "resetSubtitle": "Choose a strong password for your account.",
+  "newPasswordLabel": "New password",
+  "confirmPasswordLabel": "Confirm password",
+  "resetPasswordButton": "Reset password",
+  "passwordUpdatedTitle": "Password updated",
+  "passwordUpdatedSubtitle": "You can now login with your new password.",
+  "backToLoginButton": "Back to login",
+  "greetingMorning": "Good morning, {name}",
+  "@greetingMorning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingAfternoon": "Good afternoon, {name}",
+  "@greetingAfternoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingEvening": "Good evening, {name}",
+  "@greetingEvening": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardLocation": "{city} • {distance} km",
+  "@dashboardLocation": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsTooltip": "View health notifications",
+  "healthReadinessTitle": "Health Readiness",
+  "healthReadinessSynced": "Synced {minutes} mins ago",
+  "@healthReadinessSynced": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "healthOptimalBadge": "{score}% Optimal",
+  "@healthOptimalBadge": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "vitalHeartRate": "Heart Rate",
+  "vitalHeartRateValue": "{value} bpm",
+  "@vitalHeartRateValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "vitalBloodO2": "Blood O2",
+  "vitalBloodO2Value": "{value}% SpO2",
+  "@vitalBloodO2Value": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "vitalTemp": "Temp",
+  "vitalTempValue": "{value} °F",
+  "@vitalTempValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "aiTriageTitle": "AI Symptom Triage",
+  "aiTriageSubtitle": "Instant AI guidance & doctor match",
+  "aiTriageReady": "Ready",
+  "aiTriageAnalyzing": "Analyzing",
+  "aiTriageInputHint": "Describe symptoms or ask AI...",
+  "aiTriageAnalyzeTooltip": "Analyze symptoms",
+  "aiTriageVoiceTooltip": "Start voice symptom input",
+  "quickSymptomCheck": "Quick symptom check",
+  "aiTriageVoiceComingSoon": "Voice symptom input is coming soon.",
+  "aiTriageEmptyPrompt": "Select a symptom or describe how you feel.",
+  "aiTriageError": "Could not analyze symptoms. Please try again.",
+  "bestMatchesTitle": "Best Matches Near You",
+  "bestMatchesSubtitle": "Ranked by AI symptom fit & distance",
+  "seeAll": "See All",
+  "doctorMatchBadge": "{score}% Match",
+  "@doctorMatchBadge": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "doctorMeta": "{specialty} • {distance} km away",
+  "@doctorMeta": {
+    "placeholders": {
+      "specialty": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "bookAtTime": "Book {time}",
+  "@bookAtTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "navHome": "Home",
+  "navDoctors": "Doctors",
+  "navAi": "AI Assistant",
+  "navVisits": "Visits",
+  "navProfile": "Profile",
+  "navPatients": "Patients",
+  "navAppointments": "Appointments",
+  "navUsers": "Users",
+  "navReports": "Reports",
+  "navSettings": "Settings",
+  "drawerOpenTooltip": "Open navigation menu",
+  "drawerCloseTooltip": "Close navigation menu",
+  "drawerSettings": "Settings",
+  "drawerLogout": "Logout",
+  "roleAdmin": "Admin",
+  "roleDoctorSingular": "Doctor",
+  "rolePatientSingular": "Patient",
+  "profileTitle": "Profile",
+  "profilePersonalInfo": "Personal information",
+  "profileEmail": "Email",
+  "profilePhone": "Phone",
+  "profileCnic": "CNIC",
+  "profileGender": "Gender",
+  "profileDob": "Date of birth",
+  "profileLocation": "Location",
+  "profileRole": "Role",
+  "profileAddress": "Address",
+  "dashboardLoadError": "Could not load your dashboard.",
+  "doctorsPlaceholder": "Doctor discovery will be available in the next release.",
+  "visitsPlaceholder": "Your visits and appointments will appear here.",
+  "doctorHomePlaceholder": "The doctor dashboard design is coming next.",
+  "patientsPlaceholder": "Your patient list will appear here.",
+  "appointmentsPlaceholder": "Your appointment schedule will appear here.",
+  "adminHomePlaceholder": "The admin dashboard design is coming next.",
+  "usersPlaceholder": "User management will appear here.",
+  "reportsPlaceholder": "Platform reports will appear here.",
+  "settingsPlaceholder": "Settings will be available in the next release.",
+  "aiAssistantPlaceholder": "The AI assistant will open from here.",
+  "notificationsPlaceholder": "Health notifications are coming soon.",
+  "bookingPlaceholder": "Booking flow is coming soon.",
+  "visitDetailsPlaceholder": "Visit details are coming soon."
+}
